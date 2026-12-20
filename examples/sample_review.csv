@@ -1,0 +1,9 @@
+clip_id,frame_id,timestamp_sec,plates_visible,plates_missed,faces_visible,faces_missed,traffic_signs_visible,traffic_signs_occluded,reviewer,notes
+munich_urban_01.mp4,frame_001,10.0,4,0,3,0,5,0,qa_eng_01,Intersection approach; all plates and pedestrian faces covered
+munich_urban_01.mp4,frame_002,20.0,3,0,5,0,4,0,qa_eng_01,Crosswalk with cyclists; traffic signal green intact
+munich_urban_01.mp4,frame_003,30.0,2,0,2,0,6,0,qa_eng_01,Side-angle parked cars and 30 km/h zone sign clean
+a9_highway_02.mp4,frame_001,15.0,5,0,0,0,7,0,qa_eng_01,Overhead LED gantry 120 km/h legible; overtaking plates masked
+a9_highway_02.mp4,frame_002,30.0,3,0,1,0,5,0,qa_eng_01,Driver in adjacent lane covered; distance signs clean
+a9_highway_02.mp4,frame_003,45.0,4,0,0,0,6,0,qa_eng_01,Roadwork 80 km/h temporary sign readable
+rain_dusk_03.mp4,frame_001,12.0,3,0,2,0,4,0,qa_eng_02,Wet road glare; reflections checked
+rain_dusk_03.mp4,frame_002,24.0,2,0,4,0,5,0,qa_eng_02,Bus stop pedestrians covered; priority sign intact

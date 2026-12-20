@@ -1,0 +1,29 @@
+ID,Category,Item,Requirement,Severity,Verification_Method
+PDR-01,Personal Data Redaction,Front & Rear License Plates,"All readable front and rear plates (EU, non-EU, temporary, dealer, diplomatic, motorcycle, trailer) fully redacted",Critical,Manual frame audit
+PDR-02,Personal Data Redaction,Oblique & Distant Plates,"Side-angle and distant readable plates at intersections, overtaking lanes, and roadside parking redacted",Critical,Manual frame audit
+PDR-03,Personal Data Redaction,"Pedestrians, Cyclists & Riders","Faces of pedestrians, cyclists, scooter riders, and open-visor motorcyclists redacted across consecutive frames",Critical,Manual frame audit
+PDR-04,Personal Data Redaction,In-Cabin Occupants,Driver and passenger faces visible through windshields and side windows redacted,Critical,Manual frame audit
+PDR-05,Personal Data Redaction,Reflections & Secondary Surfaces,"Readable faces and plates reflected in wing mirrors, glossy bodywork, wet tarmac, and shopfronts redacted",High,Targeted urban/rain audit
+PDR-06,Personal Data Redaction,Irreversible Pixel Overwrite,Redaction baked into encoded pixels with no reversible blur keys or unredacted secondary streams,Critical,ffprobe stream check + visual check
+APU-01,ADAS & Perception Utility,Speed Limit Signs,"Fixed, roadwork, and gantry speed limit signs remain legible and unmasked",High,Manual frame audit
+APU-02,ADAS & Perception Utility,Regulatory & Warning Signs,"Stop, yield, no-entry, no-overtaking, and directional signs remain unobstructed",High,Manual frame audit
+APU-03,ADAS & Perception Utility,LED Variable Message Signs,Dynamic LED gantries and matrix signs remain readable without false-positive plate masking,High,Highway/night frame audit
+APU-04,ADAS & Perception Utility,Traffic Signals,"Traffic light housings, signal colors, and arrows remain intact and unoccluded",High,Urban intersection audit
+APU-05,ADAS & Perception Utility,Lane Markings & Road Geometry,"Lane lines, curbs, road edges, and crosswalks remain intact with no mask bleed",Medium,Manual frame audit
+APU-06,ADAS & Perception Utility,Temporal & Spatial Integrity,"Resolution, FPS, frame count, and timestamps match source without unintended drop or drift",High,ffprobe comparison
+CMH-01,Container & Metadata Hygiene,Geolocation Tags Removed,"All GPS/location tags (location, ISO6709, gps, lat/lon) stripped from container and streams",Critical,qa_audit.py / ffprobe
+CMH-02,Container & Metadata Hygiene,Hardware Identifiers Removed,"Camera make, model, serial, vehicle IDs, and custom operator notes stripped",High,qa_audit.py / ffprobe
+CMH-03,Container & Metadata Hygiene,"EXIF, XMP & User Data Scrubbed","Embedded EXIF, XMP, QuickTime udta, chapters, and comments cleared",High,qa_audit.py / ffprobe
+CMH-04,Container & Metadata Hygiene,Audio Track Policy Enforced,Audio streams stripped or muted unless covered by documented legal basis,High,qa_audit.py / ffprobe
+CMH-05,Container & Metadata Hygiene,Codec & Color Space Verified,"Codec profile, pixel format, and color space match downstream replay pipeline",Medium,ffprobe stream check
+SEC-01,Security & Delivery,On-Premise / Isolated Processing,Raw footage processed strictly on-premise or in isolated EU environment with zero public-cloud upload,Critical,Architecture & network log review
+SEC-02,Security & Delivery,Storage Isolation,Raw source drives physically or logically segregated from anonymized delivery storage,High,Ops procedure check
+SEC-03,Security & Delivery,Integrity Checksums,SHA-256 checksums generated and archived for every delivered anonymized clip,Medium,qa_audit.py manifest
+SEC-04,Security & Delivery,Source Retention & Deletion,Raw media retention window and verified deletion enforced per policy,High,Data lifecycle log
+SEC-05,Security & Delivery,Transfer & Access Logging,Access control and handoff logs recorded for every batch transfer,Medium,Access log review
+AUD-01,Audit & Legal Sign-Off,Stratified QA Sampling Rate,"Sampling covers urban, highway, night, and rain/glare splits at agreed rate",High,Sampling manifest
+AUD-02,Audit & Legal Sign-Off,Quantitative Pass/Fail Thresholds,"0% missed readable plates, 0% missed readable faces, <= 2% traffic-sign occlusion",Critical,qa_audit.py review report
+AUD-03,Audit & Legal Sign-Off,Machine-Readable Audit Record,"JSON + Markdown report archives reviewer ID, timestamp, hashes, and metrics",Medium,qa_audit.py output
+AUD-04,Audit & Legal Sign-Off,Failed-Batch Remediation Loop,"Failed clips quarantined, root-caused, re-processed, and re-audited before release",High,QA issue tracker
+AUD-05,Audit & Legal Sign-Off,DPIA Linkage,"Campaign, fleet, and sensor set linked to DPIA reference ID",High,Legal compliance file
+AUD-06,Audit & Legal Sign-Off,Dual Engineering & Legal Sign-Off,Release signed by QA Engineering Lead and Data Protection / Legal Reviewer,Critical,Sign-off record

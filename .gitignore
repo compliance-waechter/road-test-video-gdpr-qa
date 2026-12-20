@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mxf
+extracted_frames/
+qa_output/
+.DS_Store
+Thumbs.db

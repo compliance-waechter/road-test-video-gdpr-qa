@@ -1,0 +1,74 @@
+{
+  "tool_version": "1.0.0",
+  "generated_utc": "2026-12-20T11:08:51Z",
+  "verdict": "PASS",
+  "videos": [],
+  "review": {
+    "source_csv": "examples/sample_review.csv",
+    "reviewers": [
+      "qa_eng_01",
+      "qa_eng_02"
+    ],
+    "totals": {
+      "frames_reviewed": 8,
+      "plates_visible": 26,
+      "plates_missed": 0,
+      "faces_visible": 17,
+      "faces_missed": 0,
+      "traffic_signs_visible": 42,
+      "traffic_signs_occluded": 0
+    },
+    "rates": {
+      "plate_miss_rate": 0.0,
+      "face_miss_rate": 0.0,
+      "sign_occlusion_rate": 0.0
+    },
+    "checks": {
+      "plate_miss_rate": {
+        "observed": 0.0,
+        "threshold": 0.0,
+        "pass": true
+      },
+      "face_miss_rate": {
+        "observed": 0.0,
+        "threshold": 0.0,
+        "pass": true
+      },
+      "sign_occlusion_rate": {
+        "observed": 0.0,
+        "threshold": 0.02,
+        "pass": true
+      }
+    },
+    "per_clip": {
+      "munich_urban_01.mp4": {
+        "frames": 3,
+        "plates_visible": 9,
+        "plates_missed": 0,
+        "faces_visible": 10,
+        "faces_missed": 0,
+        "traffic_signs_visible": 15,
+        "traffic_signs_occluded": 0
+      },
+      "a9_highway_02.mp4": {
+        "frames": 3,
+        "plates_visible": 12,
+        "plates_missed": 0,
+        "faces_visible": 1,
+        "faces_missed": 0,
+        "traffic_signs_visible": 18,
+        "traffic_signs_occluded": 0
+      },
+      "rain_dusk_03.mp4": {
+        "frames": 2,
+        "plates_visible": 5,
+        "plates_missed": 0,
+        "faces_visible": 6,
+        "faces_missed": 0,
+        "traffic_signs_visible": 9,
+        "traffic_signs_occluded": 0
+      }
+    },
+    "status": "PASS"
+  }
+}
